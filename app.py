@@ -1,10 +1,11 @@
 """Local-only HTTP interface to RSI Math Lab (Python standard library)."""
 import argparse
+from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import socket
 import threading
-from urllib.request import urlopen
 import webbrowser
 
 from lab import Lab
@@ -13,6 +14,17 @@ HOST = "127.0.0.1"
 STATIC = Path(__file__).parent / "web"
 FILES = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
          "/ui.js": ("ui.js", "text/javascript"), "/logo.svg": ("logo.svg", "image/svg+xml")}
+
+
+class LocalServer(ThreadingHTTPServer):
+    # Windows SO_REUSEADDR can bind two listeners to the same loopback port.
+    allow_reuse_address = not hasattr(socket, "SO_EXCLUSIVEADDRUSE")
+    allow_reuse_port = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -86,14 +98,19 @@ def serve():
     args = parser.parse_args()
     url = f"http://{HOST}:{args.port}/"
     try:
-        server = ThreadingHTTPServer((HOST, args.port), Handler)
+        server = LocalServer((HOST, args.port), Handler)
     except OSError:
+        conn = HTTPConnection(HOST, args.port, timeout=3)
         try:
-            with urlopen(url + "api/health", timeout=2) as response:
-                if json.loads(response.read(256)) != {"app": "rsi-math-lab"}:
-                    raise ValueError
-        except (OSError, ValueError):
+            conn.request("GET", "/api/health")
+            response = conn.getresponse()
+            if response.status != 200 or json.loads(response.read(256)) != {"app": "rsi-math-lab"}:
+                raise ValueError
+        except (OSError, ValueError, HTTPException):
             raise SystemExit("Port in use. Run app.py --port 8766.")
+        finally:
+            conn.close()
+        print(f"RSI Math Lab already running at {url}")
         if not args.no_browser:
             webbrowser.open(url)
         return

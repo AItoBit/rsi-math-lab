@@ -7,7 +7,7 @@ from threading import Thread
 from time import monotonic, sleep
 import unittest
 
-from app import HOST, Handler, ThreadingHTTPServer
+from app import HOST, Handler, LocalServer
 from lab import Lab
 
 
@@ -15,7 +15,7 @@ class ServerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
-        cls.server = ThreadingHTTPServer((HOST, 0), Handler)
+        cls.server = LocalServer((HOST, 0), Handler)
         cls.server.lab = Lab(Path(cls.temp.name))
         cls.thread = Thread(target=cls.server.serve_forever)
         cls.thread.start()
@@ -40,6 +40,11 @@ class ServerTests(unittest.TestCase):
             return res.status, raw
         finally:
             conn.close()
+
+    def test_exclusive_listener(self):
+        with self.assertRaises(OSError):
+            with LocalServer(self.server.server_address, Handler):
+                self.fail("A second worker must not be able to bind to the same port")
 
     def test_static_assets_only(self):
         for path in ["/", "/ui.js", "/style.css", "/logo.svg"]:
