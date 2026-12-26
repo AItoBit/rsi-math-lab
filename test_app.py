@@ -47,6 +47,8 @@ class ServerTests(unittest.TestCase):
                 self.fail("A second worker must not be able to bind to the same port")
 
     def test_static_assets_only(self):
+        self.assertIn(b'data-runtime="local"', self.request("/")[1])
+        self.assertNotIn(b'data-runtime="browser"', self.request("/")[1])
         for path in ["/", "/ui.js", "/style.css", "/logo.svg"]:
             self.assertEqual(self.request(path)[0], 200)
         for path in ["/app.py", "/../lab.py", "/.git/config", "/api/verify"]:

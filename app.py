@@ -53,7 +53,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"error": "Local access only."}, status=403)
         if self.path in FILES:
             name, mime = FILES[self.path]
-            return self.reply((STATIC / name).read_bytes(), mime)
+            asset = (STATIC / name).read_bytes()
+            if name == "index.html":
+                # The same shell runs independently from static hosting.
+                asset = asset.replace(b'data-runtime="browser"', b'data-runtime="local"', 1)
+            return self.reply(asset, mime)
         if self.path == "/api/state":
             return self.reply(self.server.lab.state())
         if self.path == "/api/job":

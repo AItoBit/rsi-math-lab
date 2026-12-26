@@ -1,0 +1,750 @@
+{
+  "version": "4.37.1",
+  "entries": [
+    {
+      "id": "ring",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), (a + b)^2 = a^2 + 2 * a * b + b^2 := by\n  intros\n  simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.mul_one, Nat.one_mul] <;> ac_rfl\n",
+      "output": "'BrowserCert0.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), (a + b)^2 = a^2 + 2 * a * b + b^2 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert2.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a + b = b + a := by\n  intros\n  omega\n",
+      "output": "'BrowserCert6.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a + b = b + a := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert8.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a + b = b + a := by\n  intros\n  grind\n",
+      "output": "'BrowserCert9.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a + b = b + a := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert11.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a ≤ b → b ≤ c → a ≤ c := by\n  intros\n  omega\n",
+      "output": "'BrowserCert12.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a ≤ b → b ≤ c → a ≤ c := by\n  intros\n  grind\n",
+      "output": "'BrowserCert15.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "parity",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n + 1) % 2 = 0 := by\n  intro k\n  have split_k : ∃ t : Nat, k = 2 * t ∨ k = 2 * t + 1 := ⟨k / 2, by omega⟩\n  obtain ⟨t, h | h⟩ := split_k\n  all_goals subst k\n  all_goals intros\n  all_goals simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.one_mul, Nat.mul_one] <;> omega\n",
+      "output": "'BrowserCert18.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n + 1) % 2 = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert19.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "parity",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (2 * n + 1)^2 % 2 = 1 := by\n  intro k\n  have split_k : ∃ t : Nat, k = 2 * t ∨ k = 2 * t + 1 := ⟨k / 2, by omega⟩\n  obtain ⟨t, h | h⟩ := split_k\n  all_goals subst k\n  all_goals intros\n  all_goals simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.one_mul, Nat.mul_one] <;> omega\n",
+      "output": "'BrowserCert25.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (2 * n + 1)^2 % 2 = 1 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert26.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (2 * n + 1)^2 % 2 = 1 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert27.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "refutation",
+      "source": "theorem lab_result : ¬ (∀ (a b : Nat), a - b + b = a) := by\n  intro h\n  have contra : ¬ (0 - 1 + 1 = 0) := by decide\n  exact contra (h 0 1)\n",
+      "output": "'BrowserCert32.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "refutation",
+      "source": "theorem lab_result : ¬ (∀ (n : Nat), n^2 ≤ 4 * n + 5) := by\n  intro h\n  have contra : ¬ (6^2 ≤ 4 * 6 + 5) := by decide\n  exact contra (h 6)\n",
+      "output": "'BrowserCert33.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n = n + n := by\n  intros\n  omega\n",
+      "output": "'BrowserCert34.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n = n + n := by\n  intros\n  grind\n",
+      "output": "'BrowserCert37.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ring",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n = n + n := by\n  intros\n  simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.mul_one, Nat.one_mul] <;> ac_rfl\n",
+      "output": "'BrowserCert38.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n = n + n := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert39.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n^3 + 2 * n) % 3 = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert40.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (b a : Nat), b ≤ a → a - b + b = a := by\n  intros\n  omega\n",
+      "output": "'BrowserCert46.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (b a : Nat), b ≤ a → a - b + b = a := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert47.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (b a : Nat), b ≤ a → a - b + b = a := by\n  intros\n  grind\n",
+      "output": "'BrowserCert49.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (b a : Nat), b ≤ a → a - b + b = a := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert51.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "decide",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 2023 % 7 = 0 := by\n  decide\n",
+      "output": "'BrowserCert52.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 2023 % 7 = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert53.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 2023 % 7 = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert54.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 2023 % 7 = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert55.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x + 1 > x := by\n  intros\n  omega\n",
+      "output": "'BrowserCert56.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x + 1 > x := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert57.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x + 1 > x := by\n  intros\n  grind\n",
+      "output": "'BrowserCert58.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x + 1 > x := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert59.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n - n = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert60.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n - n = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert61.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n - n = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert62.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n - n = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert63.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n % 5 < 5 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert64.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n % 5 < 5 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert65.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "decide",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 12 * 8 = 96 := by\n  decide\n",
+      "output": "'BrowserCert66.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 12 * 8 = 96 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert67.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 12 * 8 = 96 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert68.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 12 * 8 = 96 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert69.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ring",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x * x = x^2 := by\n  intros\n  simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.mul_one, Nat.one_mul] <;> ac_rfl\n",
+      "output": "'BrowserCert70.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x * x = x^2 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert71.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x * x = x^2 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert72.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "parity",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n^2 % 2 = n % 2 := by\n  intro k\n  have split_k : ∃ t : Nat, k = 2 * t ∨ k = 2 * t + 1 := ⟨k / 2, by omega⟩\n  obtain ⟨t, h | h⟩ := split_k\n  all_goals subst k\n  all_goals intros\n  all_goals simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.one_mul, Nat.mul_one] <;> omega\n",
+      "output": "'BrowserCert73.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n^2 % 2 = n % 2 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert74.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * b = b * a := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert75.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * b = b * a := by\n  intros\n  grind\n",
+      "output": "'BrowserCert76.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * b = b * a := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert77.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m * n + m = m + m * n := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert78.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m * n + m = m + m * n := by\n  intros\n  grind\n",
+      "output": "'BrowserCert79.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m * n + m = m + m * n := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert80.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m * n + m = m + m * n := by\n  intros\n  omega\n",
+      "output": "'BrowserCert81.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n - n) = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert82.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n - n) = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert83.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n - n) = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert84.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n^3 = n * n * n := by\n  intros\n  grind\n",
+      "output": "'BrowserCert85.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n^3 = n * n * n := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert86.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a + b = c → a ≤ c := by\n  intros\n  omega\n",
+      "output": "'BrowserCert87.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a + b = c → a ≤ c := by\n  intros\n  grind\n",
+      "output": "'BrowserCert88.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a + b = c → a ≤ c := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert89.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x ≤ y → x - y = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert90.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x ≤ y → x - y = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert91.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x ≤ y → x - y = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert92.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x ≤ y → x - y = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert93.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n % 2 = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert94.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n % 2 = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert95.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n % 2 = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert96.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), 2 * n % 2 = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert97.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "decide",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 3^4 = 81 := by\n  decide\n",
+      "output": "'BrowserCert98.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 3^4 = 81 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert99.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 3^4 = 81 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert100.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 3^4 = 81 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert101.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ring",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y z : Nat), (x + y) * z = x * z + y * z := by\n  intros\n  simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.mul_one, Nat.one_mul] <;> ac_rfl\n",
+      "output": "'BrowserCert102.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y z : Nat), (x + y) * z = x * z + y * z := by\n  intros\n  grind\n",
+      "output": "'BrowserCert103.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y z : Nat), (x + y) * z = x * z + y * z := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert104.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "parity",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n^2 + n) % 2 = 0 := by\n  intro k\n  have split_k : ∃ t : Nat, k = 2 * t ∨ k = 2 * t + 1 := ⟨k / 2, by omega⟩\n  obtain ⟨t, h | h⟩ := split_k\n  all_goals subst k\n  all_goals intros\n  all_goals simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.one_mul, Nat.mul_one] <;> omega\n",
+      "output": "'BrowserCert105.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n^2 + n) % 2 = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert106.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b * c = a * (b * c) := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert107.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b * c = a * (b * c) := by\n  intros\n  grind\n",
+      "output": "'BrowserCert108.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b * c = a * (b * c) := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert109.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + b * c = c * b + b * a := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert110.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + b * c = c * b + b * a := by\n  intros\n  grind\n",
+      "output": "'BrowserCert111.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x * y - x * y = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert112.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x * y - x * y = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert113.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x * y - x * y = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert114.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x * y - x * y = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert115.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * (b * 0) = 0 := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert116.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * (b * 0) = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert117.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * (b * 0) = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert118.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * (b * 0) = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert119.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), a * (b * 0) = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert120.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m ≤ n → m + 2 ≤ n + 2 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert121.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m ≤ n → m + 2 ≤ n + 2 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert122.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m ≤ n → m + 2 ≤ n + 2 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert123.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m ≤ n → m + 2 ≤ n + 2 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert124.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n m : Nat), n + m - n = m := by\n  intros\n  omega\n",
+      "output": "'BrowserCert125.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n m : Nat), n + m - n = m := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert126.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n m : Nat), n + m - n = m := by\n  intros\n  grind\n",
+      "output": "'BrowserCert127.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n m : Nat), n + m - n = m := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert128.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n + 4) % 4 = n % 4 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert129.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n + 4) % 4 = n % 4 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert130.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n + 4) % 4 = n % 4 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert131.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n + 4) % 4 = n % 4 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert132.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "decide",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 144 % 12 = 0 := by\n  decide\n",
+      "output": "'BrowserCert133.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 144 % 12 = 0 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert134.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 144 % 12 = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert135.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 144 % 12 = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert136.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ring",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * (b + c) = a * b + a * c := by\n  intros\n  simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.mul_one, Nat.one_mul] <;> ac_rfl\n",
+      "output": "'BrowserCert137.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * (b + c) = a * b + a * c := by\n  intros\n  grind\n",
+      "output": "'BrowserCert138.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * (b + c) = a * b + a * c := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert139.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "parity",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n^2 + 1) % 2 = (n + 1) % 2 := by\n  intro k\n  have split_k : ∃ t : Nat, k = 2 * t ∨ k = 2 * t + 1 := ⟨k / 2, by omega⟩\n  obtain ⟨t, h | h⟩ := split_k\n  all_goals subst k\n  all_goals intros\n  all_goals simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.one_mul, Nat.mul_one] <;> omega\n",
+      "output": "'BrowserCert140.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (n^2 + 1) % 2 = (n + 1) % 2 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert141.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + c = c + b * a := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert142.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + c = c + b * a := by\n  intros\n  grind\n",
+      "output": "'BrowserCert143.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + c = c + b * a := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert144.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x * y * x = y * (x * x) := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert145.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), x * y * x = y * (x * x) := by\n  intros\n  grind\n",
+      "output": "'BrowserCert146.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), (m - m) * n = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert147.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), (m - m) * n = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert148.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), (m - m) * n = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert149.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x^4 = x * x * x * x := by\n  intros\n  grind\n",
+      "output": "'BrowserCert150.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x : Nat), x^4 = x * x * x * x := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert151.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a < b → b < c → a + 2 ≤ c := by\n  intros\n  omega\n",
+      "output": "'BrowserCert152.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a < b → b < c → a + 2 ≤ c := by\n  intros\n  grind\n",
+      "output": "'BrowserCert153.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m ≤ n → n - (n - m) = m := by\n  intros\n  omega\n",
+      "output": "'BrowserCert154.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (m n : Nat), m ≤ n → n - (n - m) = m := by\n  intros\n  grind\n",
+      "output": "'BrowserCert155.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (3 * n + 1) % 3 = 1 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert156.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (3 * n + 1) % 3 = 1 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert157.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (3 * n + 1) % 3 = 1 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert158.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), (3 * n + 1) % 3 = 1 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert159.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "decide",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 9 * 7 + 4 = 67 := by\n  decide\n",
+      "output": "'BrowserCert160.lab_result' does not depend on any axioms"
+    },
+    {
+      "id": "omega",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 9 * 7 + 4 = 67 := by\n  intros\n  omega\n",
+      "output": "'BrowserCert161.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 9 * 7 + 4 = 67 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert162.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : 9 * 7 + 4 = 67 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert163.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ring",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), (a * b)^2 = a^2 * b^2 := by\n  intros\n  simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.mul_one, Nat.one_mul] <;> ac_rfl\n",
+      "output": "'BrowserCert164.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b : Nat), (a * b)^2 = a^2 * b^2 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert165.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "parity",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n + 3) % 2 = 0 := by\n  intro k\n  have split_k : ∃ t : Nat, k = 2 * t ∨ k = 2 * t + 1 := ⟨k / 2, by omega⟩\n  obtain ⟨t, h | h⟩ := split_k\n  all_goals subst k\n  all_goals intros\n  all_goals simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.two_mul, Nat.mul_two, Nat.one_mul, Nat.mul_one] <;> omega\n",
+      "output": "'BrowserCert166.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n * (n + 3) % 2 = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert167.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y z : Nat), x * y * z = z * (y * x) := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert168.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y z : Nat), x * y * z = z * (y * x) := by\n  intros\n  grind\n",
+      "output": "'BrowserCert169.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "ac",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + a * c = c * a + a * b := by\n  intros\n  ac_rfl\n",
+      "output": "'BrowserCert170.lab_result' depends on axioms: [propext, Classical.choice]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (a b c : Nat), a * b + a * c = c * a + a * b := by\n  intros\n  grind\n",
+      "output": "'BrowserCert171.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), (x - x) * (y + 1) = 0 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert172.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "simp",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), (x - x) * (y + 1) = 0 := by\n  intros\n  simp_all\n",
+      "output": "'BrowserCert173.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (x y : Nat), (x - x) * (y + 1) = 0 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert174.lab_result' depends on axioms: [propext]"
+    },
+    {
+      "id": "grind",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n^3 * n = n^4 := by\n  intros\n  grind\n",
+      "output": "'BrowserCert175.lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "id": "induction",
+      "source": "set_option linter.unusedSimpArgs false\n\ntheorem lab_result : ∀ (n : Nat), n^3 * n = n^4 := by\n  intro k\n  induction k <;> intros <;> simp_all [Nat.succ_eq_add_one, Nat.pow_succ, Nat.add_mul, Nat.mul_add] <;> omega\n",
+      "output": "'BrowserCert176.lab_result' depends on axioms: [propext]"
+    }
+  ]
+}

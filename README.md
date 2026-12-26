@@ -1,10 +1,28 @@
 # RSI Math Lab
 
-Local mathematics lab with Lean 4, counterexample search, and adaptive proof strategy selection.
+**[Open RSI Math Lab in your browser](https://aitobit.github.io/rsi-math-lab/)** · No installation or sign-in required.
 
-Write a conjecture over the natural numbers. The lab tests small values, tries to prove or refute the claim with Lean, and records the outcome in a local notebook. You can inspect each attempt, download a verified `.lean` file, or investigate a suggested revision. **TinyProof** is a CPU neural network that ranks the tactics and tests changes to its own solver and editor weights.
+Write a conjecture over the natural numbers. Investigate it, inspect a counterexample or a proof, and try a suggested revision. **TinyProof** ranks Lean tactics and tests changes to its own solver and editor weights.
 
-## Quick start
+## Try the web lab
+
+1. [Open the lab](https://aitobit.github.io/rsi-math-lab/web/). Select **Browse examples** or type `a - b + b = a`.
+2. Press **Investigate**. For `a = 0` and `b = 1` the two sides are 1 and 0, because subtraction on natural numbers stops at zero.
+3. Select the suggested correction `b ≤ a → a - b + b = a`, investigate it and choose **View certificate**. Inspect the axiom audit or download the proof.
+
+Use **Load file** to try [five sample conjectures](examples/conjectures.txt) or a UTF-8 text file of your own. Put one claim on each line, up to 16 per file. **Save output** downloads one result. **Notebook → Export JSON** downloads the current selection.
+
+| Capability | Browser edition | Local edition |
+| --- | --- | --- |
+| Exact counterexample search | In a Web Worker with BigInt | Python integers |
+| Lean proofs | Exact matches to 149 prechecked scripts for 51 claims | Runs the installed Lean toolchain on new claims |
+| New claims | Polynomial comparison, generated scripts and optional Lean Web checking | Direct Lean attempts and axiom audits |
+| TinyProof | Client-side training on the built-in benchmark and known successful scripts | Benchmark training and observed local attempts |
+| Notebook | Last 200 results in this browser | SQLite database |
+
+The browser runs the search, suggestions, symbolic checks and TinyProof on your device. It uses no application server. **Open in Lean Web** explicitly opens the displayed Lean source in the [Lean Web editor](https://live.lean-lang.org/) using its [documented code parameter](https://github.com/leanprover-community/lean4web/blob/main/doc/Usage.md). That service checks the code on its server. The lab never treats opening a draft as proof. Your notebook stays on this device. Export it before clearing site data.
+
+## Run locally with Lean 4
 
 Use **Python 3.10+** with SQLite and a modern browser. There are no pip packages, API keys, model downloads, GPU requirements, or frontend build steps.
 
@@ -14,9 +32,7 @@ Use **Python 3.10+** with SQLite and a modern browser. There are no pip packages
 
 For a different port or a headless launch, use `python app.py --port 8766 --no-browser`. To stop the server, choose **User guide → Shut down local server** or press Ctrl+C in its terminal. Closing the browser alone leaves the server running.
 
-### First investigation
-
-Try `a - b + b = a`. At `a = 0` and `b = 1`, the left side equals 1 and the right side equals 0. Natural number subtraction stops at zero. Select the suggested revision `b <= a -> a - b + b = a` and run it. Lean can now prove the statement for every pair satisfying the hypothesis.
+### More examples
 
 | Input | What to look for |
 | --- | --- |
@@ -28,9 +44,10 @@ Try `a - b + b = a`. At `a = 0` and `b = 1`, the left side equals 1 and the righ
 ## What results mean
 
 - **Proved** requires a successful Lean check of the universal statement and an axiom audit. The numerical search alone can never produce this status.
+- **Symbolic result** is a browser-only derivation using exact polynomial coefficients. The check compares the conclusion over all natural inputs, independently of any hypotheses. It skips uncertain truncated subtraction and stops if expansion becomes too large. It carries no Lean certificate.
 - **Refuted** means an exact integer assignment satisfies the hypotheses and falsifies the conclusion. When Lean is enabled, the lab also tries to certify the negation. The result indicates whether a certificate exists.
 - **Unresolved** means neither a counterexample nor a proof was obtained. Try more attempts, a wider range, or a revised statement.
-- **Stopped** means the user ended a search before a conclusion. Stopping waits for the current attempt to finish.
+- **Stopped** means the user ended a local search before a conclusion. In the browser, Stop terminates the worker immediately and retains completed entries.
 
 In **Lean code**, copy or download the certificate and independently run `lean lab-1.lean` with the downloaded filename. The bridge checks every named theorem with `#print axioms`. It allows only `propext`, `Classical.choice`, and `Quot.sound`. The app uses fixed tactic templates. It does not expose a general Lean execution endpoint.
 
@@ -47,7 +64,7 @@ In **Lean code**, copy or download the certificate and independently run `lean l
 
 Open **Learning → Train full pass** to run 20 rounds using previously measured Lean outcomes. This works offline, even without a local Lean installation. **Train one round** advances by one training case. The **Use TinyProof** switch pauses neural learning and activates the fallback ranking. **Undo last edit** restores the weights immediately before the most recent accepted edit. Only one parent is stored. Undo preserves cumulative counters.
 
-TinyProof starts at v0 in a new notebook. Accepted edits persist in the existing SQLite database. Live proof searches can also trigger a round using only the observed tactic outcomes. Search-only runs, stopped jobs, refutations and formulas reserved for selection or testing do not train TinyProof. Variable renamings of reserved formulas are excluded too. A failed attempt can include a timeout. The network only chooses the order in which the existing tactics run. Lean retains sole authority over proof certificates.
+TinyProof starts at v0 in a new notebook. Accepted edits persist with the notebook. In browser mode, missing certificates mean the strategy is untested and give no training label. Only observed successes from certificate lookups can trigger learning outside manual training. In local mode, Lean attempts provide success and failure labels, including timeouts. Search-only runs, stopped jobs, refutations and formulas reserved for selection or testing do not train TinyProof. Variable renamings of reserved formulas are excluded too. The network only chooses the order of the existing tactics. Lean retains sole authority over proof certificates.
 
 ### How the weights change
 
@@ -97,7 +114,19 @@ SQLite stores the notebook and learned weights in `~/.rsi-math-lab/notebook.sqli
 
 Use `RSI_LEAN` to specify a trusted executable. Otherwise the lab checks the local Windows installation under `%LOCALAPPDATA%/RSIMathLab/lean-4.37.1-windows/bin` and then the system PATH. Lean runs in a temporary directory, so an elan toolchain configured only inside a project may be unavailable.
 
-## Tests
+## Browser development
+
+GitHub Pages publishes the root of `main`. The root links to `web/`, which contains the self-contained static site. All assets use relative paths. For a local preview, serve the repository with `python -m http.server 8000 --bind 127.0.0.1` and open [the preview](http://127.0.0.1:8000/web/). Opening the HTML as a file does not support module workers.
+
+Use Node.js 22+ to run the browser engine tests. The Python checks reproduce the seeded network data and the exact-source certificate library. The certificate check requires Lean 4.37.1. Replace `--check` with `--write` to regenerate either file.
+
+```sh
+node --test tests/*.test.mjs
+python tools/browser_learning.py --check
+python tools/browser_certificates.py --check
+```
+
+## Local tests
 
 ```sh
 python -m unittest -v
