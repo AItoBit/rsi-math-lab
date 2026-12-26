@@ -75,6 +75,8 @@ class Handler(BaseHTTPRequestHandler):
             lab = self.server.lab
             if self.path == "/api/run":
                 lab.start(data.get("expressions"), data.get("bound"), data.get("limit"))
+            elif self.path == "/api/neural":
+                return self.reply(lab.neural_action(data.get("action")))
             elif self.path == "/api/stop":
                 lab.stop.set()
             elif self.path == "/api/close":

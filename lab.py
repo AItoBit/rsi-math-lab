@@ -13,6 +13,7 @@ import lean_bridge
 import maths
 import repairs
 import strategy
+import tinyproof
 
 DATA = Path(os.environ.get("RSI_DATA", Path.home() / ".rsi-math-lab"))
 
@@ -23,7 +24,7 @@ def proof(p, key):
             f"theorem lab_result : {p.statement} := by\n{indent(tactic, '  ')}\n")
 
 
-def investigate(p, bound, limit, model, progress, stop):
+def investigate(p, bound, limit, model, progress, stop, net=None):
     start = monotonic()
     progress("Searching for counterexamples")
     evidence = maths.search(p, bound)
@@ -31,9 +32,12 @@ def investigate(p, bound, limit, model, progress, stop):
     for side in ("lhs", "rhs"):
         if evidence[side] is not None and evidence[side] >= 2**53:
             evidence[side] = str(evidence[side])
+    active = net is not None and net["enabled"]
     result = dict(expression=p.normalized, statement=p.statement, features=p.features,
                   bound=bound, limit=limit, evidence=evidence, attempts=[], suggestions=[],
-                  source="", status="open", policy=model["leader"], order=strategy.rank(model, p),
+                  source="", status="open", policy="neural" if active else model["leader"],
+                  neural_version=net["version"] if active else None,
+                  order=tinyproof.rank(net, p) if active else strategy.rank(model, p),
                   created=datetime.now(timezone.utc).isoformat())
     witness = evidence["witness"]
     lean = lean_bridge.detect()
@@ -66,12 +70,15 @@ def investigate(p, bound, limit, model, progress, stop):
                 result["status"] = "proved"
                 break
         strategy.learn(model, p, result["attempts"])
+        if active and not stop.is_set():
+            progress("Evaluating TinyProof weight edits")
+            result["neural_edit"] = tinyproof.learn(net, p, result["attempts"])
     if stop.is_set() and result["status"] == "open":
         result["status"] = "stopped"
     result["seconds"] = round(monotonic() - start, 3)
     result["generation"] = model["generation"]
-    result["next_policy"] = model["leader"]
-    result["next_order"] = strategy.rank(model, p)
+    result["next_policy"] = "neural" if active else model["leader"]
+    result["next_order"] = tinyproof.rank(net, p) if active else strategy.rank(model, p)
     return result
 
 
@@ -100,15 +107,48 @@ class Lab:
         row = db.execute("SELECT data FROM state WHERE id=1").fetchone()
         return json.loads(row[0]) if row else strategy.initial()
 
+    @staticmethod
+    def network(db):
+        row = db.execute("SELECT data FROM state WHERE id=2").fetchone()
+        return json.loads(row[0]) if row else tinyproof.initial()
+
+    @staticmethod
+    def save_network(db, net):
+        db.execute("INSERT OR REPLACE INTO state VALUES(2, ?)", (json.dumps(net, allow_nan=False),))
+
+    def neural_action(self, action):
+        with self.lock:
+            if self.job["busy"]:
+                raise ValueError("Wait for the current investigation to finish.")
+            with self.db() as db:
+                net = self.network(db)
+                if action == "train":
+                    tinyproof.train(net)
+                elif action == "epoch":
+                    for _ in tinyproof.panels()[0]["train"]:
+                        tinyproof.train(net)
+                elif action == "undo":
+                    tinyproof.undo(net)
+                elif action == "toggle":
+                    net["enabled"] = not net["enabled"]
+                else:
+                    raise ValueError("Unknown TinyProof action.")
+                info = tinyproof.summary(net)
+                self.save_network(db, net)
+                return info
+
     def state(self):
         with self.db() as db:
+            db.execute("BEGIN")
             model = self.model(db)
+            neural = tinyproof.summary(self.network(db))
             history = [dict(json.loads(data), id=i) for i, data in
                        db.execute("SELECT id, data FROM runs ORDER BY id DESC LIMIT 200")]
             total = db.execute("SELECT count(*) FROM runs").fetchone()[0]
         model.pop("weights")
         return dict(model=model, history=history, total=total, lean=lean_bridge.detect(),
-                    strategies=maths.STRATEGIES, policies=strategy.POLICIES,
+                    strategies=maths.STRATEGIES, policies={**strategy.POLICIES, "neural": "TinyProof"},
+                    neural=neural,
                     examples=[dict(e, normalized=maths.parse(e["expression"]).normalized)
                               for e in maths.EXAMPLES])
 
@@ -140,15 +180,17 @@ class Lab:
         try:
             with self.db() as db:
                 model = self.model(db)
+                net = self.network(db)
             for i, p in enumerate(problems, 1):
                 if self.stop.is_set():
                     break
                 with self.lock:
                     self.job.update(current=i, expression=p.normalized)
-                result = investigate(p, bound, limit, model, progress, self.stop)
+                result = investigate(p, bound, limit, model, progress, self.stop, net)
                 with self.db() as db:
                     row = db.execute("INSERT INTO runs(data) VALUES (?)", (json.dumps(result),))
                     db.execute("INSERT OR REPLACE INTO state VALUES(1, ?)", (json.dumps(model),))
+                    self.save_network(db, net)
                 with self.lock:
                     self.job["last"] = row.lastrowid
         except Exception as exc:

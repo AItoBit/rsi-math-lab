@@ -115,6 +115,39 @@ dialog p{margin-bottom:13px}
 .filters{gap:12px;margin-bottom:18px}
 .filters input{flex:1;min-width:0}
 #total{margin-top:16px}
+.lab-links,.model-top,.edit-outcome{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.lab-links{gap:20px}
+#model-link{gap:7px;min-height:32px}
+#model-link:hover{text-decoration:underline}
+#neural{margin-bottom:22px;border-color:#d9d4f7;font-variant-numeric:tabular-nums}
+.model-top{padding:21px 26px;background:linear-gradient(112deg,#faf9ff,#efedff);border-bottom:1px solid #e6e2fc}
+.model-top .mark{background:var(--purple);color:white;border-radius:12px}
+#model-version{color:var(--purple);font-size:16px;margin-left:4px}
+.model-top [role=switch]{gap:12px;min-height:34px}
+.model-top [role=switch] span{display:inline-flex;align-items:center;width:40px;height:24px;padding:3px;background:#86889e;border-radius:24px}
+.model-top [role=switch] span::after{content:"";width:18px;height:18px;background:white;border-radius:50%}
+.model-top [aria-checked=true] span{background:var(--purple);justify-content:flex-end}
+.model-body{display:grid;grid-template-columns:1fr 1fr;padding:24px 26px;gap:28px}
+.model-body>div+div{border-left:1px solid var(--line);padding-left:28px}
+.model-body p{margin-top:8px}
+.model-body .actions{gap:12px}
+.model-body .primary,.model-body .outline{min-height:42px;padding:9px 16px;font-size:14px}
+#model-status{font-size:13px;font-weight:600;color:var(--purple);margin-top:13px}
+#model-status:empty{display:none}
+#neural table{border-collapse:collapse;font-size:14px;margin:9px 0 12px;width:100%;text-align:right}
+#neural th,#neural td{padding:5px 0;font-weight:500}
+#neural th:first-child{text-align:left}
+#neural thead{font-size:13px;color:var(--muted)}
+#neural tr{border-bottom:1px solid #efeff6}
+#neural tbody tr:last-child>*{font-weight:650;color:var(--purple)}
+#neural table+p,.edit-outcome span{font-size:13px;color:var(--muted)}
+#last-edit{padding:17px 26px;border-top:1px solid var(--line);font-size:14px;background:#fafaff}
+#last-edit details{margin-top:7px}
+#last-edit summary{font-size:13px;color:var(--purple)}
+#last-edit dl{display:flex;gap:14px 32px;flex-wrap:wrap}
+#last-edit dt{font-size:13px;color:var(--muted)}
+#last-edit dd{margin:2px 0;font-weight:600}
+#last-edit .muted{font-size:13px}
 #stats .panel{padding:25px}
 #stats p{margin:10px 0}
 #stats .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -125,6 +158,8 @@ meter{width:100%;display:block;height:16px;margin:3px 0;accent-color:var(--purpl
 meter::-webkit-meter-bar{background:#efeff7;border:none}
 meter::-webkit-meter-optimum-value{background:var(--purple);border-radius:5px}
 @media(max-width:940px){
+.model-body{grid-template-columns:1fr;gap:22px}
+.model-body>div+div{border:0;border-top:1px solid var(--line);padding:18px 0 0}
 .top{gap:4%}nav{gap:20px}.tools{gap:10px}.brand{font-size:19px}
 .columns{grid-template-columns:1.45fr 1fr;gap:15px}
 #tabs,.asidehead{padding:0 18px;gap:15px}.row,#result{padding-inline:18px}
@@ -143,6 +178,11 @@ h1{font-size:26px}.heading{margin-top:25px}
 textarea{font-size:clamp(21px,3.55vw,28px)}
 }
 @media(max-width:620px){
+.lab-links{gap:12px;flex:1 0 100%}
+.model-top,.model-body,#last-edit{padding:17px}
+.model-top,.edit-outcome{gap:6px 14px}
+.model-body .actions{gap:9px}
+.model-body .primary,.model-body .outline{padding:9px 10px;font-size:13px;gap:5px;flex:auto}
 .wrap{width:93%}.heading{flex-wrap:wrap;margin-bottom:16px}
 #lab .heading button{border:0;background:none;color:var(--purple);padding:2px 0;box-shadow:none}
 nav button,#tabs button{font-size:13px;gap:4px}nav svg{display:none}

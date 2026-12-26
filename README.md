@@ -2,7 +2,7 @@
 
 Local mathematics lab with Lean 4, counterexample search, and adaptive proof strategy selection.
 
-Write a conjecture over the natural numbers. The lab tests small values, tries to prove or refute the claim with Lean, and records the outcome in a local notebook. You can inspect each attempt, download a verified `.lean` file, or investigate a suggested revision.
+Write a conjecture over the natural numbers. The lab tests small values, tries to prove or refute the claim with Lean, and records the outcome in a local notebook. You can inspect each attempt, download a verified `.lean` file, or investigate a suggested revision. **TinyProof** is a CPU neural network that ranks the tactics and tests changes to its own solver and editor weights.
 
 ## Quick start
 
@@ -43,15 +43,51 @@ In **Lean code**, copy or download the certificate and independently run `lean l
 - The range 0–100 is inclusive. The case count includes assignments skipped because a hypothesis was false. A universal implication may be true vacuously.
 - Suggested changes are new claims. The lab screens them against the original counterexample and a box bounded by the smaller of 12 and the selected limit. Each needs its own investigation.
 
-## Learning on CPU
+## Train TinyProof on CPU
 
-The lab takes inspiration from [R³ / RSI Freedom](https://github.com/ZhecanJamesWang/RSI-Freedom). This is an independent symbolic application. It has no LLM, LoRA training, or recursive editing of neural model weights.
+Open **Learning → Train full pass** to run 20 rounds using previously measured Lean outcomes. This works offline, even without a local Lean installation. **Train one round** advances by one training case. The **Use TinyProof** switch pauses neural learning and activates the fallback ranking. **Undo last edit** restores the weights immediately before the most recent accepted edit. Only one parent is stored. Undo preserves cumulative counters.
+
+TinyProof starts at v0 in a new notebook. Accepted edits persist in the existing SQLite database. Live proof searches can also trigger a round using only the observed tactic outcomes. Search-only runs, stopped jobs, refutations and formulas reserved for selection or testing do not train TinyProof. Variable renamings of reserved formulas are excluded too. A failed attempt can include a timeout. The network only chooses the order in which the existing tactics run. Lean retains sole authority over proof certificates.
+
+### How the weights change
+
+This is a small, independent experiment inspired by [R³ / RSI Freedom](https://github.com/ZhecanJamesWang/RSI-Freedom). It uses a fixed numerical editing algorithm with learned gains. It does not run a language model, generate editing programs, or reproduce the paper’s 27B experiment.
+
+- **Solver.** A seeded, frozen 21 × 32 projection maps problem features through tanh. The normalized hidden vector includes a bias. Eight output rows adjust rule-based tactic logits. Eight more produce per-tactic edit gates. The 1,200 parameters include 528 editable weights.
+- **Editor.** For a labeled example, the model's errors, gate outputs and hidden vector determine a rank-one patch on the combined output matrix. Each round tests four copies with two step sizes and two directions for changing the gates. The Frobenius norm is capped at 1.25 per proposal.
+- **Editor evaluation.** The parent and proposed editors each apply a further repair to identical parent solvers using up to four other training cases. These temporary solvers are discarded. Their average prediction error on the selection panel measures the quality of the editor in that round.
+- **Retention.** An edit must reduce the direct Brier error without reducing first-choice hits. The editor must also beat both the old editor and the unedited parent on the repair check. Otherwise the parent stays active. The surviving model drives the next search and writes the next edit. A rejected round is normal.
+
+The selection panel is reused. Its score is a training diagnostic. It cannot establish general improvement. Different rounds can use different repair probes, so compare editor errors within the same round.
+
+### Reproduce the experiment
+
+```sh
+python tinyproof.py
+python benchmark.py --check
+```
+
+The first command starts from seeded weights, trains for one pass, and scores the separate test set. It never opens your notebook. The second requires Lean 4.37.1 and rechecks the 236 tactic labels in `benchmark.json` against the generated theorems and axiom reports. `benchmark.py --write` explicitly regenerates the fixture.
+
+The benchmark has 20 training, 10 selection and 10 test conjectures. All 40 are provable. The sets share problem families and contain no identical formulas after variable renaming.
+
+| First tactic | Test claims proved on the first attempt |
+| --- | ---: |
+| Initial network with rule priors | 6 / 10 |
+| Always use `grind` (best single tactic on training data) | 9 / 10 |
+| TinyProof after one pass, 12 accepted edits | 10 / 10 |
+
+Test Brier error fell from 0.2290 to 0.1501 in this run. The difference from the strongest constant tactic was **one case**. These measurements describe this small benchmark only. They measure ordering, not the discovery of new proofs or changes to Lean.
+
+### Fallback ranking
+
+The original policies continue to track attempted tactics and take over when TinyProof is disabled.
 
 1. A fixed rule set chooses an initial order from eight tactics. Problem features include subtraction, powers, parity and hypotheses.
 2. Two online logistic models adjust per-tactic scores at different learning rates. Each attempted tactic receives a binary label. An untried tactic gets no label. Timeouts count as unsuccessful attempts.
-3. All three policies predict before each update. The one with the lowest cumulative mean squared prediction error selects the next order. The **Learning** view shows errors, generations and accepted proofs per tactic.
+3. All three policies predict before each update. The one with the lowest cumulative mean squared prediction error selects the fallback order. The **Learning** view shows errors, proof searches and accepted proofs per tactic.
 
-One generation is one completed update after a proof search. Counterexamples and search-only runs skip training. These metrics describe observed attempts, which depend on prior selections and stop at first success. They do not establish improvement on unseen problems.
+These metrics describe observed attempts, which depend on prior selections and stop at first success. They do not establish improvement on unseen problems.
 
 ## Local data and resource use
 

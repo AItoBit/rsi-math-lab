@@ -8,6 +8,8 @@ const paths = {
   grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   scan:"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M4 12h16",
   layers:"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  network:"M7 7l10 5-10 5M5 8v8M7 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M21 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  undo:"M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3",
   play:"M6 4l13 8-13 8z", arrow:"M4 12h16m-6-6 6 6-6 6",
   lock:"M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3", x:"M6 6l12 12M6 18 18 6",
   download:"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
@@ -24,7 +26,7 @@ const secs = n => n.toLocaleString("en-US",{maximumFractionDigits:2})+" s";
 const stamp = t => new Date(t).toLocaleString("en-US",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const statuses = {proved:"Proved",refuted:"Refuted",open:"Unresolved",stopped:"Stopped"};
 const mark = s => `<span class="mark ${s}" title="${statuses[s]}">${icon(s==="proved"?"check":s==="refuted"?"x":"clock")}</span>`;
-let state, record, tab="summary", running=false, visible="lab";
+let state, record, tab="summary", running=false, visible="lab", editing=false;
 const title = id => state.strategies[id]?.name || "Direct refutation";
 const input = $("expression");
 
@@ -133,7 +135,10 @@ function renderResult(){
     block.innerHTML=r.attempts.map((a,i)=>`<details><summary>${i+1}. ${title(a.id)} · ${a.ok?"Accepted":"No proof"} · ${secs(a.elapsed)}</summary>
       <p class="detail">${state.strategies[a.id]?.description||"Checks that the witness contradicts the claim."}</p>
       <pre>${esc(a.output||"No messages")}</pre></details>`).join("") || '<p class="muted">No Lean tactics were attempted.</p>';
-    if(r.attempts.length && r.status!=="refuted")block.innerHTML+=`<hr><p class="detail">Policy used · ${state.policies[r.policy]}<br>Next order after learning · ${r.next_order.map(title).join(" → ")}</p>`;
+    if(r.attempts.length && r.status!=="refuted"){
+      const version=r.neural_version==null?"":" v"+r.neural_version;
+      block.innerHTML+=`<hr><p class="detail">Policy used · ${state.policies[r.policy]}${version}<br>Next order after learning · ${r.next_order.map(title).join(" → ")}</p>`;
+    }
     return;
   }
   let detail="", msg="";
@@ -153,22 +158,94 @@ function renderResult(){
   if(r.suggestions.length) block.innerHTML+=`<h3>Suggested changes to test</h3><div class="suggestions">${r.suggestions.map((v,i)=>`<button class="example" data-suggestion="${i}"><small>${esc(v.reason)}</small><span class="formula">${pretty(v.expression)}</span></button>`).join("")}</div>`;
 }
 
+function modelControls(){
+  const n=state?.neural;
+  for(const button of document.querySelectorAll("[data-model]")){
+    button.disabled=running || editing || !n ||
+      (["train","epoch"].includes(button.dataset.model) && !n.enabled) ||
+      (button.dataset.model==="undo" && !n.can_undo);
+  }
+  for(const id of ["run","batch","exit"])$(id).disabled=running||editing;
+}
+
+function renderNeural(message=""){
+  const n=state.neural;
+  $("neural").hidden=$("model-link").hidden=!n;
+  if(!n)return;
+  const v="v"+n.version;
+  $("model-link").innerHTML=icon("network")+"TinyProof "+(n.enabled?v:"off")+icon("next");
+  $("model-version").textContent=v;
+  $("model-size").textContent=`${num(n.parameters)} parameters · Local CPU · Experimental`;
+  $("neural").querySelector('[role="switch"]').setAttribute("aria-checked",String(n.enabled));
+  $("model-description").textContent=n.enabled?
+    `TinyProof ranks tactics and tests weight edits after eligible Lean searches. You can also train it here on ${num(n.train_size)} local examples.`:
+    "TinyProof is paused. The fallback policy ranks tactics. Switch TinyProof on to resume local training with your saved weights.";
+  $("model-status").textContent=message;
+  const scoreRow=(label,s)=>`<tr><th scope="row">${label}</th><td>${s.hits} / ${s.total}</td><td>${s.loss.toFixed(5)}</td></tr>`;
+  $("panel-metrics").innerHTML=scoreRow("Baseline",n.baseline)+scoreRow("Current",n.current);
+  const last=n.last;
+  $("last-edit").hidden=!last;
+  if(last){
+    const change=(x,y)=>`${x.toFixed(6)} → ${y.toFixed(6)}`;
+    $("last-edit").innerHTML=`
+      <div class="edit-outcome"><strong>Latest round · ${last.accepted?"Accepted":"Rejected"}</strong>
+        <span>${num(n.accepted)} edits in ${num(n.trials)} rounds</span></div>
+      <details>
+        <summary>Inspect weight edit</summary>
+        <dl>
+          <div><dt>Solver error</dt><dd>${change(last.before,last.after)}</dd></div>
+          <div><dt>Editor error</dt><dd>${change(last.meta_before,last.meta_after)}</dd></div>
+          <div><dt>Weight change (Frobenius norm)</dt><dd>${last.delta.toPrecision(4)}</dd></div>
+        </dl>
+        <p class="muted">Each pair compares the parent and the proposed model. Solver error measures tactic predictions directly. Editor error measures prediction error after each model edits an identical copy of the parent solver. Lower is better for both.</p>
+      </details>`;
+  }
+  modelControls();
+}
+
+async function updateModel(action){
+  if(running||editing)return;
+  editing=true;
+  modelControls();
+  error();
+  $("model-status").textContent=action==="train"?"Testing a weight edit…":"Updating model…";
+  try{
+    const previous=state.neural.accepted;
+    const n=await api("neural",{action});
+    state.neural=n;
+    const messages={
+      train:n.last?.accepted?"Edit accepted. New weights saved.":"Edit rejected. Weights unchanged.",
+      epoch:`Full pass complete. Accepted edits: ${n.accepted-previous} / ${n.train_size}.`,
+      toggle:n.enabled?"TinyProof enabled.":"TinyProof paused.",
+      undo:"Previous weights restored. Trial history preserved."
+    };
+    renderNeural(messages[action]);
+  }catch(e){
+    $("model-status").textContent="Could not update the model.";
+    error(e.message);
+  }finally{
+    editing=false;
+    modelControls();
+  }
+}
+
 function renderStats(){
   const m=state.model;
+  renderNeural();
   const bars=Object.entries(m.stats).sort((a,b)=>b[1].tried-a[1].tried).map(([id,s])=>
     `<div class="bar">${title(id)} <strong>${s.won} / ${s.tried}</strong><meter value="${s.won}" max="${s.tried||1}" aria-label="${title(id)}"></meter></div>`);
   $("stats").innerHTML=`<div class="numbers">
-    <div class="panel">Generations<b>${m.generation}</b></div>
+    <div class="panel">Proof searches<b>${m.generation}</b></div>
     <div class="panel">Evaluated attempts<b>${m.samples}</b></div>
-    <div class="panel">Active policy<b>${state.policies[m.leader]}</b></div>
+    <div class="panel">Fallback policy<b>${state.policies[m.leader]}</b></div>
     </div><div class="columns"><div class="panel">
     <h2>Tactic performance</h2>
     <p class="muted">Lean proofs accepted out of attempts made. Each tactic sees a different mix of problems.</p>
     ${bars.join("")}</div>
-    <div class="panel"><h2>Adaptive selection</h2>
-    <p class="muted">Each proof search with at least one attempt counts as a generation. Two models learn from problem features and compete with a fixed set of rules.</p>
+    <div class="panel"><h2>Fallback selection</h2>
+    <p class="muted">When TinyProof is off, the best of three policies ranks tactics. Two models learn from problem features and compete with a fixed set of rules.</p>
     <h3>Mean squared prediction error</h3>
-    ${Object.entries(m.loss).map(([k,v])=>`<div class="bar">${state.policies[k]} ${m.leader===k?"· active":""}<strong>${m.samples?(v/m.samples).toFixed(4):"—"}</strong></div>`).join("")}
+    ${Object.entries(m.loss).map(([k,v])=>`<div class="bar">${state.policies[k]} ${m.leader===k?"· selected":""}<strong>${m.samples?(v/m.samples).toFixed(4):"—"}</strong></div>`).join("")}
     <p class="muted">The lowest average error wins. Predictions are scored before training. Only tried tactics count. Counterexamples do not train the models.</p>
     <button class="link" data-open="library">Practice with examples ${icon("arrow")}</button></div></div>`;
 }
@@ -183,7 +260,8 @@ async function refresh(){
 function busy(value){
   running=value;
   $("busy").hidden=!value;
-  for(const id of ["run","batch","exit","bound","limit","expression"])$(id).disabled=value;
+  modelControls();
+  for(const id of ["bound","limit","expression"])$(id).disabled=value;
   document.querySelectorAll("#symbols button,[data-example],[data-suggestion],[data-id],#try").forEach(b=>b.disabled=value);
 }
 async function watch(job){
@@ -204,6 +282,7 @@ async function watch(job){
   }finally{busy(false);renderResult();}
 }
 async function run(expressions){
+  if(running||editing)return;
   error();
   if(!$("editor").reportValidity())return;
   busy(true);
@@ -246,6 +325,7 @@ document.addEventListener("click",async ev=>{
   const d=b.dataset;
   try{
     if(d.page)page(d.page);
+    if(d.model)await updateModel(d.model);
     if(d.open)$(d.open).showModal();
     if("close" in d)b.closest("dialog").close();
     if(d.tab){tab=d.tab;renderResult();}

@@ -1,0 +1,478 @@
+[
+  {
+    "expression": "x + 1 > x",
+    "split": "train",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "n - n = 0",
+    "split": "train",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "n % 5 < 5",
+    "split": "train",
+    "labels": {
+      "omega": true,
+      "simp": false,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": false
+    }
+  },
+  {
+    "expression": "12 * 8 = 96",
+    "split": "train",
+    "labels": {
+      "decide": true,
+      "omega": true,
+      "simp": true,
+      "grind": true
+    }
+  },
+  {
+    "expression": "x * x = x^2",
+    "split": "train",
+    "labels": {
+      "ring": true,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "n^2 % 2 = n % 2",
+    "split": "train",
+    "labels": {
+      "parity": true,
+      "induction": true,
+      "grind": false,
+      "omega": false,
+      "simp": false,
+      "ring": false,
+      "ac": false
+    }
+  },
+  {
+    "expression": "a * b = b * a",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "m * n + m = m + m * n",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": true
+    }
+  },
+  {
+    "expression": "n * (n - n) = 0",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": true,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "n^3 = n * n * n",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "a + b = c → a ≤ c",
+    "split": "train",
+    "labels": {
+      "omega": true,
+      "simp": false,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "x ≤ y → x - y = 0",
+    "split": "train",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "2 * n % 2 = 0",
+    "split": "train",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "3^4 = 81",
+    "split": "train",
+    "labels": {
+      "decide": true,
+      "omega": true,
+      "simp": true,
+      "grind": true
+    }
+  },
+  {
+    "expression": "(x + y) * z = x * z + y * z",
+    "split": "train",
+    "labels": {
+      "ring": true,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "(n^2 + n) % 2 = 0",
+    "split": "train",
+    "labels": {
+      "parity": true,
+      "induction": true,
+      "grind": false,
+      "omega": false,
+      "simp": false,
+      "ring": false,
+      "ac": false
+    }
+  },
+  {
+    "expression": "a * b * c = a * (b * c)",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "a * b + b * c = c * b + b * a",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": false,
+      "omega": false
+    }
+  },
+  {
+    "expression": "x * y - x * y = 0",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": true,
+      "induction": true,
+      "omega": true
+    }
+  },
+  {
+    "expression": "a * (b * 0) = 0",
+    "split": "train",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": true,
+      "induction": true,
+      "omega": true
+    }
+  },
+  {
+    "expression": "m ≤ n → m + 2 ≤ n + 2",
+    "split": "validation",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "n + m - n = m",
+    "split": "validation",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "(n + 4) % 4 = n % 4",
+    "split": "validation",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "144 % 12 = 0",
+    "split": "validation",
+    "labels": {
+      "decide": true,
+      "omega": true,
+      "simp": true,
+      "grind": true
+    }
+  },
+  {
+    "expression": "a * (b + c) = a * b + a * c",
+    "split": "validation",
+    "labels": {
+      "ring": true,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "(n^2 + 1) % 2 = (n + 1) % 2",
+    "split": "validation",
+    "labels": {
+      "parity": true,
+      "induction": true,
+      "grind": false,
+      "omega": false,
+      "simp": false,
+      "ring": false,
+      "ac": false
+    }
+  },
+  {
+    "expression": "a * b + c = c + b * a",
+    "split": "validation",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "x * y * x = y * (x * x)",
+    "split": "validation",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": false,
+      "omega": false
+    }
+  },
+  {
+    "expression": "(m - m) * n = 0",
+    "split": "validation",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": true,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "x^4 = x * x * x * x",
+    "split": "validation",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "a < b → b < c → a + 2 ≤ c",
+    "split": "test",
+    "labels": {
+      "omega": true,
+      "simp": false,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": false
+    }
+  },
+  {
+    "expression": "m ≤ n → n - (n - m) = m",
+    "split": "test",
+    "labels": {
+      "omega": true,
+      "simp": false,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": false
+    }
+  },
+  {
+    "expression": "(3 * n + 1) % 3 = 1",
+    "split": "test",
+    "labels": {
+      "omega": true,
+      "simp": true,
+      "ac": false,
+      "grind": true,
+      "ring": false,
+      "induction": true
+    }
+  },
+  {
+    "expression": "9 * 7 + 4 = 67",
+    "split": "test",
+    "labels": {
+      "decide": true,
+      "omega": true,
+      "simp": true,
+      "grind": true
+    }
+  },
+  {
+    "expression": "(a * b)^2 = a^2 * b^2",
+    "split": "test",
+    "labels": {
+      "ring": true,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": false,
+      "omega": false
+    }
+  },
+  {
+    "expression": "n * (n + 3) % 2 = 0",
+    "split": "test",
+    "labels": {
+      "parity": true,
+      "induction": true,
+      "grind": false,
+      "omega": false,
+      "simp": false,
+      "ring": false,
+      "ac": false
+    }
+  },
+  {
+    "expression": "x * y * z = z * (y * x)",
+    "split": "test",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": false,
+      "omega": false
+    }
+  },
+  {
+    "expression": "a * b + a * c = c * a + a * b",
+    "split": "test",
+    "labels": {
+      "ring": false,
+      "ac": true,
+      "grind": true,
+      "simp": false,
+      "induction": false,
+      "omega": false
+    }
+  },
+  {
+    "expression": "(x - x) * (y + 1) = 0",
+    "split": "test",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": true,
+      "induction": true,
+      "omega": false
+    }
+  },
+  {
+    "expression": "n^3 * n = n^4",
+    "split": "test",
+    "labels": {
+      "ring": false,
+      "ac": false,
+      "grind": true,
+      "simp": false,
+      "induction": true,
+      "omega": false
+    }
+  }
+]

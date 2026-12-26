@@ -23,7 +23,10 @@
 <div id="busy" hidden role="status"><span class="spinner"></span><div id="phase"></div><button id="stop" class="outline">Stop</button></div>
 <section id="lab">
   <div class="heading"><h1>Conjecture Lab</h1>
-    <button class="outline" data-open="library"><i data-icon="grid"></i>Browse examples</button>
+    <div class="lab-links">
+      <button class="link" data-page="learn" id="model-link" hidden></button>
+      <button class="outline" data-open="library"><i data-icon="grid"></i>Browse examples</button>
+    </div>
   </div>
   <form id="editor" class="panel">
     <div class="paper">
@@ -64,6 +67,37 @@
 </section>
 <section id="learn" hidden>
   <div class="heading"><h1>Learning</h1></div>
+  <article class="panel" id="neural" aria-labelledby="model-title" hidden>
+    <div class="model-top">
+      <div class="headline">
+        <span class="mark"><i data-icon="network"></i></span>
+        <div><h2 id="model-title">TinyProof <span id="model-version"></span></h2>
+        <p id="model-size"></p></div>
+      </div>
+      <button role="switch" aria-checked="false" data-model="toggle">Use TinyProof<span></span></button>
+    </div>
+    <div class="model-body">
+      <div>
+        <h2>Self-editing neural network</h2>
+        <p class="muted" id="model-description"></p>
+        <div class="actions">
+          <button class="primary" data-model="train"><i data-icon="play"></i>Train one round</button>
+          <button class="outline" data-model="epoch">Train full pass</button>
+          <button class="outline" data-model="undo"><i data-icon="undo"></i>Undo last edit</button>
+        </div>
+        <p id="model-status" role="status"></p>
+      </div>
+      <div>
+        <h2>Selection results</h2>
+        <table aria-label="TinyProof validation scores">
+          <thead><tr><th>Model</th><th>First try</th><th>Brier error</th></tr></thead>
+          <tbody id="panel-metrics"></tbody>
+        </table>
+        <p class="muted">First try counts proofs solved by the top tactic. Lower error means better predictions. The model reuses these cases to select edits, so gains may not carry over to new problems.</p>
+      </div>
+    </div>
+    <div id="last-edit" hidden></div>
+  </article>
   <div id="stats"></div>
 </section>
 <footer><span><i data-icon="lock"></i>Data saved on this device</span><button data-open="help">User guide</button></footer>
@@ -83,6 +117,8 @@
   <p>The range includes both endpoints and applies to each variable. One counterexample refutes the conjecture. If the search finds none, the conjecture remains open until proved.</p>
   <h3>3. Verify and learn</h3>
   <p>Lean tries to prove the conjecture or its negation. The lab shows proof code only when Lean accepts it. The strategy selector learns from each tactic’s success or failure. Choose “Search only” to skip Lean and learning.</p>
+  <h3>4. Manage TinyProof</h3>
+  <p>In Learning, TinyProof ranks Lean tactics and tests weight changes after eligible proof searches. Train one round uses one local training problem. Train full pass uses all 20. Undo last edit restores the last accepted edit’s parent, even after a full pass. Switching TinyProof off keeps its weights and returns tactic selection to the fallback policy.</p>
   <p>Press Ctrl + Enter to investigate. The lab saves your notebook in your user profile. The server accepts connections only from this device. Run Start.cmd to reopen the lab.</p>
   <button id="exit" class="outline">Shut down local server</button>
 </dialog>

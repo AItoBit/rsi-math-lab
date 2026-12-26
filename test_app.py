@@ -61,6 +61,21 @@ class ServerTests(unittest.TestCase):
                          "bound": 5, "limit": 1}, **headers)[0], 400)
         self.assertEqual(self.request("/api/run", {"data": "x"*17000}, **headers)[0], 400)
 
+    def test_neural_controls_and_rollback(self):
+        body = {"action": "train"}
+        self.assertEqual(self.request("/api/neural", body)[0], 403)
+        headers = {"X-RSI": "1"}
+        self.assertEqual(self.request("/api/neural", {"action": "import"}, **headers)[0], 400)
+        status, raw = self.request("/api/neural", body, **headers)
+        self.assertEqual(status, 200)
+        trained = json.loads(raw)
+        self.assertTrue(trained["can_undo"])
+        self.assertEqual(trained["version"], 1)
+        self.assertNotIn("weights", trained)
+        status, raw = self.request("/api/neural", {"action": "undo"}, **headers)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(raw)["version"], 0)
+
     def test_local_batch_and_exact_integers(self):
         status, _ = self.request("/api/run", {"expressions": ["n^2 <= 4*n+5",
                                 "10000^6 + 1 = 10000^6"], "bound": 5, "limit": 0},
