@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI Math Lab</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/ui.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <button class="brand" data-page="lab"><img src="/logo.svg" width="36" height="36" alt="">RSI Math Lab</button>
+  <nav aria-label="Main navigation">
+    <button data-page="lab" class="selected"><i data-icon="lab"></i>Lab</button>
+    <button data-page="book"><i data-icon="book"></i>Notebook</button>
+    <button data-page="learn"><i data-icon="chart"></i>Learning</button>
+  </nav>
+  <div class="tools"><span id="lean">Connecting</span><button class="icon" title="Help and settings" aria-label="Help and settings" data-open="help"><i data-icon="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert" hidden></div>
+<div id="busy" hidden role="status"><span class="spinner"></span><div id="phase"></div><button id="stop" class="outline">Stop</button></div>
+<section id="lab">
+  <div class="heading"><h1>Conjecture Lab</h1>
+    <button class="outline" data-open="library"><i data-icon="grid"></i>Browse examples</button>
+  </div>
+  <form id="editor" class="panel">
+    <div class="paper">
+      <canvas id="surface" width="840" height="460" aria-hidden="true"></canvas>
+      <label for="expression" class="label">Conjecture <span class="nat">ℕ</span> <small>Natural numbers</small></label>
+      <textarea id="expression" rows="2" maxlength="200" required spellcheck="false" autocomplete="off" placeholder="Enter an equation or inequality…"></textarea>
+      <div id="symbols" aria-label="Math symbols"></div>
+    </div>
+    <div class="controls">
+      <label title="Test each variable from 0 through this value"><i data-icon="scan"></i>Range <span>0 – <input type="number" id="bound" value="20" min="0" max="100" required aria-label="Upper search bound"></span></label>
+      <label title="Maximum number of Lean strategies per conjecture"><i data-icon="layers"></i>Attempts
+       <select id="limit" aria-label="Maximum attempts"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="8">All</option><option value="0">Search only</option></select>
+      </label>
+      <button class="primary" type="submit" id="run"><i data-icon="play"></i>Investigate</button>
+    </div>
+  </form>
+  <div class="columns">
+    <article class="panel">
+      <div id="tabs" role="group" aria-label="Result views">
+        <button data-tab="summary" class="selected">Result</button>
+        <button data-tab="code">Lean code</button>
+        <button data-tab="attempts">Attempts <span id="count"></span></button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </article>
+    <aside class="panel">
+      <div class="asidehead"><h2>Recent activity</h2><button class="link" data-page="book">View all <i data-icon="arrow"></i></button></div>
+      <div id="recent"></div>
+    </aside>
+  </div>
+</section>
+<section id="book" hidden>
+  <div class="heading"><h1>Notebook</h1><button id="export" class="outline"><i data-icon="download"></i>Export JSON</button></div>
+  <div class="filters"><input type="search" placeholder="Search by formula or title" id="filter" aria-label="Search notebook">
+  <select id="status" aria-label="Filter by result"><option value="">All results</option><option value="proved">Proved</option><option value="refuted">Refuted</option><option value="open">Open</option><option value="stopped">Stopped</option></select></div>
+  <div class="panel" id="entries"></div>
+  <p id="total" class="muted"></p>
+</section>
+<section id="learn" hidden>
+  <div class="heading"><h1>Learning</h1></div>
+  <div id="stats"></div>
+</section>
+<footer><span><i data-icon="lock"></i>Data saved on this device</span><button data-open="help">User guide</button></footer>
+</main>
+<dialog id="library">
+  <div class="heading"><h2>Example library</h2><button class="icon" data-close aria-label="Close"><i data-icon="x"></i></button></div>
+  <p>Choose a conjecture to edit, or run all examples with your current settings.</p>
+  <div id="examples"></div><div class="actions"><button id="batch" class="primary"><i data-icon="play"></i>Run all examples</button></div>
+</dialog>
+<dialog id="help">
+  <div class="heading"><h2>User guide</h2><button class="icon" data-close aria-label="Close"><i data-icon="x"></i></button></div>
+  <h3>1. Write a conjecture</h3>
+  <p>Choose up to three variables from <code>a b c m n x y z</code>. Each represents a natural number, including zero. Use <code>*</code> or <code>×</code> to multiply. In ℕ, subtraction stops at zero.</p>
+  <p>Use +, −, *, exponents from 0 to 6, and % for remainders with a constant divisor from 1 to 1000. You can type &lt;= for ≤ and -&gt; for →. Chain up to three hypotheses with arrows.</p>
+  <button class="outline" id="try">Try b ≤ a → a − b + b = a</button>
+  <h3>2. Set the search range</h3>
+  <p>The range includes both endpoints and applies to each variable. One counterexample refutes the conjecture. If the search finds none, the conjecture remains open until proved.</p>
+  <h3>3. Verify and learn</h3>
+  <p>Lean tries to prove the conjecture or its negation. The lab shows proof code only when Lean accepts it. The strategy selector learns from each tactic’s success or failure. Choose “Search only” to skip Lean and learning.</p>
+  <p>Press Ctrl + Enter to investigate. The lab saves your notebook in your user profile. The server accepts connections only from this device. Run Start.cmd to reopen the lab.</p>
+  <button id="exit" class="outline">Shut down local server</button>
+</dialog>
+</body></html>
